@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumen — AI-ассистент по документам</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#hero" aria-label="Lumen">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Lumen</span>
+      </a>
+      <nav class="topnav" aria-label="Навигация">
+        <a href="#cu">Эксперт ЦУ</a>
+        <a href="#workspace">Мои документы</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Локальный RAG с голосом</p>
+          <h1>Спросите свои документы</h1>
+          <p class="hero-text">
+            Lumen читает текстовые файлы, находит нужные фрагменты и отвечает в чате или голосом. Можно загрузить
+            свою документацию или открыть уже настроенного эксперта для абитуриентов Центрального университета.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#workspace">Начать</a>
+            <a class="button secondary" href="#cu">Открыть эксперта ЦУ</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mira-orbit">
+            <span class="orb-ring"></span>
+            <span class="orb-ring second"></span>
+            <div class="mira-mascot">
+              <span class="mira-eye"></span>
+              <span class="mira-mouth"></span>
+            </div>
+          </div>
+          <div class="hero-card expert-preview">
+            <span class="tu-pill"><span></span>готов к диалогу</span>
+            <h2>Эксперт по Центральному университету</h2>
+            <p>Поступление, олимпиады, гранты, ЕГЭ, общежитие и программы.</p>
+            <div class="tag-row">
+              <span>олимпиады</span>
+              <span>гранты</span>
+              <span>общежитие</span>
+            </div>
+          </div>
+          <div class="answer-panel">
+            <span class="pulse"></span>
+            <p>Найдено 3 источника, ответ готов к озвучке</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="how" id="cu">
+        <div class="section-heading">
+          <p class="eyebrow">Готовый эксперт</p>
+          <h2>Отдельный ассистент по Центральному университету</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <span>ЦУ</span>
+            <h3>Уже настроен</h3>
+            <p>В чате есть база по поступлению, грантам, олимпиадам, программам и общежитию.</p>
+          </article>
+          <article>
+            <span>RO</span>
+            <h3>Read-only</h3>
+            <p>Эту базу нельзя заменить файлом, поэтому она всегда остаётся демонстрационным экспертом проекта.</p>
+          </article>
+          <article>
+            <span>RAG</span>
+            <h3>С источниками</h3>
+            <p>Ответы строятся по найденным фрагментам, а справа показываются источники и содержимое документа.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace" id="workspace">
+        <div class="workspace-header">
+          <div>
+            <p class="eyebrow">Рабочая зона</p>
+            <h2>Чаты и документы</h2>
+          </div>
+          <div class="status-pill" id="statusPill">Документ не загружен</div>
+        </div>
+
+        <div class="app-grid">
+          <aside class="upload-panel">
+            <div class="chat-list-header">
+              <div>
+                <span class="panel-kicker">Пространство</span>
+                <h3>Чаты</h3>
+              </div>
+              <button class="small-button" id="newChatButton" type="button" aria-label="Создать чат">+</button>
+            </div>
+            <div class="chat-list" id="chatList"></div>
+
+            <label class="dropzone" id="dropzone">
+              <input id="documentInput" type="file" accept=".txt,.md,.markdown,.rst,.csv,.json,.jsonl,.yaml,.yml,.toml,.ini,.cfg,.log,text/*,application/json" />
+              <span class="upload-icon">TXT</span>
+              <strong>Загрузи документацию</strong>
+              <span>.txt, .md, .json, .yaml, .csv и другие текстовые файлы</span>
+            </label>
+
+            <div class="doc-meta" id="docMeta">
+              <h3>Текущий документ</h3>
+              <p>Пока ничего не загружено.</p>
+            </div>
+
+            <div class="settings">
+              <label>
+                <input id="voiceToggle" type="checkbox" checked />
+                <span>Озвучивать ответы</span>
+              </label>
+              <label>
+                <input id="autoListenToggle" type="checkbox" />
+                <span>После ответа снова слушать</span>
+              </label>
+              <button class="stop-audio-button" id="stopAudioButton" type="button" disabled>
+                Остановить озвучку
+              </button>
+            </div>
+          </aside>
+
+          <section class="assistant-panel">
+            <div class="mode-tabs" role="tablist" aria-label="Режим общения">
+              <button class="tab active" type="button" data-mode="chat">Чат</button>
+              <button class="tab" type="button" data-mode="voice">Диалог</button>
+            </div>
+
+            <div class="messages" id="messages" aria-live="polite">
+              <div class="message assistant">
+                <span class="avatar">ИИ</span>
+                <div>
+                  <p>Выбери готового эксперта ЦУ или загрузи текстовый файл, и я буду отвечать по найденным фрагментам.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="voice-stage hidden" id="voiceStage">
+              <div class="voice-orbit" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <div class="mira-mascot small">
+                  <span class="mira-eye"></span>
+                  <span class="mira-mouth"></span>
+                </div>
+              </div>
+              <button class="mic-button" id="micButton" type="button" aria-label="Начать голосовой ввод">
+                <span></span>
+              </button>
+              <p id="voiceHint">Нажми микрофон и задай вопрос.</p>
+            </div>
+
+            <form class="composer" id="composer">
+              <button class="icon-button" id="composerMic" type="button" aria-label="Голосовой ввод">
+                <span class="mic-glyph"></span>
+              </button>
+              <textarea
+                id="questionInput"
+                rows="1"
+                placeholder="Спроси что-нибудь по загруженному документу..."
+              ></textarea>
+              <button class="send-button" id="sendButton" type="submit">Отправить</button>
+            </form>
+          </section>
+
+          <aside class="sources-panel">
+            <div class="side-tabs">
+              <button class="side-tab active" type="button" data-side-tab="sources">Источники</button>
+              <button class="side-tab" type="button" data-side-tab="document">Документ</button>
+            </div>
+            <div class="side-pane" id="sourcesPane">
+              <h3>Источники ответа</h3>
+              <div class="sources" id="sources">
+                <p class="muted">Здесь появятся найденные фрагменты документа.</p>
+              </div>
+            </div>
+            <div class="side-pane hidden" id="documentPane">
+              <h3>Содержимое документа</h3>
+              <pre class="document-viewer" id="documentViewer">Выбери чат или загрузи документ.</pre>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>

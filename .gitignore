@@ -1,0 +1,7 @@
+.venv/
+.idea/
+voices/
+models/
+*.wav
+__pycache__/
+*.pyc

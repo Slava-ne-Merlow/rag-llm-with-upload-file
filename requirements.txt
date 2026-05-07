@@ -1,0 +1,9 @@
+piper-onnx==1.0.6
+certifi==2026.4.22
+fastapi==0.124.2
+llama-cpp-python==0.3.22
+numpy==2.4.4
+phonemizer-fork==3.3.2
+pydantic==2.12.5
+python-multipart==0.0.20
+uvicorn==0.38.0

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>Lumen — AI-ассистент по документам</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #f0eee9; font-family: "Geist", system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel" src="mira.jsx"></script>
+<script type="text/babel" src="screens-welcome.jsx"></script>
+<script type="text/babel" src="screens-chat.jsx"></script>
+<script type="text/babel" src="screens-states.jsx"></script>
+<script type="text/babel" src="screens-mobile.jsx"></script>
+
+<script type="text/babel" data-presets="react">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "theme": "light"
+}/*EDITMODE-END*/;
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const theme = tweaks.theme;
+
+  return (
+    <>
+      <DesignCanvas>
+        <DCSection id="concept" title="Lumen" subtitle="AI/RAG-ассистент по документам · concept design">
+          <DCArtboard id="concept-note" label="Концепция" width={520} height={820}>
+            <div style={{ padding: 36, height: "100%", overflow: "auto", fontFamily: "Geist, system-ui, sans-serif", color: "#1A1B23", background: "#F5F3EE", fontSize: 13.5, lineHeight: 1.55 }}>
+              <div style={{ fontFamily: "Fraunces, serif", fontSize: 36, lineHeight: 1.05, marginBottom: 6 }}>Lumen</div>
+              <div style={{ fontSize: 12, color: "#6B6D7A", marginBottom: 22, fontFamily: "Geist Mono, monospace" }}>спросите свои документы · v0.4</div>
+
+              <p style={{ marginBottom: 16 }}>
+                <b>Lumen</b> — это AI-помощник, который читает за пользователя. Загружаете документ — получаете ответ со ссылкой на источник. Или открываете готового эксперта.
+              </p>
+
+              <h3 style={{ fontFamily: "Fraunces, serif", fontWeight: 500, fontSize: 17, margin: "20px 0 6px" }}>Маскот · Mira</h3>
+              <p style={{ marginBottom: 14 }}>
+                Мягкое объёмное существо — капля света с одним внимательным глазом. Парит в idle, пульсирует когда слушает, моргает при размышлении. Без отсылок к существующим брендам, исключительно SVG.
+              </p>
+
+              <h3 style={{ fontFamily: "Fraunces, serif", fontWeight: 500, fontSize: 17, margin: "20px 0 6px" }}>Палитра</h3>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 14 }}>
+                {[
+                  ["#F5F3EE","off-white"],
+                  ["#1A1B23","ink"],
+                  ["#C9C7F3","lavender"],
+                  ["#B8E8D6","mint"],
+                  ["#F4D5C0","peach"],
+                  ["oklch(0.55 0.18 280)","indigo accent"],
+                ].map(([c,n]) => (
+                  <div key={n} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                    <div style={{ height: 36, background: c, borderRadius: 8, border: "1px solid rgba(0,0,0,.07)" }}/>
+                    <span style={{ fontSize: 10.5, color: "#6B6D7A", fontFamily: "Geist Mono, monospace" }}>{n}</span>
+                  </div>
+                ))}
+              </div>
+
+              <h3 style={{ fontFamily: "Fraunces, serif", fontWeight: 500, fontSize: 17, margin: "20px 0 6px" }}>Типографика</h3>
+              <p style={{ marginBottom: 14 }}>
+                <b style={{ fontFamily: "Fraunces, serif", fontWeight: 500 }}>Fraunces</b> — display, тёплый serif с характером, для заголовков и реплик ассистента-в-цитате.<br/>
+                <b>Geist</b> — UI-текст, тонкий и нейтральный.<br/>
+                <span style={{ fontFamily: "Geist Mono, monospace" }}>Geist Mono</span> — метаданные и числа.
+              </p>
+
+              <h3 style={{ fontFamily: "Fraunces, serif", fontWeight: 500, fontSize: 17, margin: "20px 0 6px" }}>Принципы</h3>
+              <ul style={{ paddingLeft: 18, margin: 0 }}>
+                <li>Эксперт ЦУ — отдельная сущность, не пункт списка. Своя цветовая зона (mint→lavender), pill «Готов к диалогу», read-only badge.</li>
+                <li>Пользовательские чаты — тише, серее, в общей сетке.</li>
+                <li>Источники как карточки-цитаты с релевантностью — встроены в чат и продублированы в правой панели.</li>
+                <li>Voice — отдельный режим: полный экран, орб с Mira, кольца + waveform.</li>
+                <li>Mobile — bottom nav + drawer для источников.</li>
+              </ul>
+            </div>
+          </DCArtboard>
+
+          <DCArtboard id="welcome" label="01 · Welcome (desktop)" width={1280} height={820}>
+            <ScreenWelcome theme={theme} />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="app" title="Приложение" subtitle="ЦУ-эксперт, пользовательский чат, документ, голос">
+          <DCArtboard id="tu" label="02 · ЦУ Эксперт · read-only" width={1280} height={820}>
+            <ScreenTU theme={theme} />
+          </DCArtboard>
+          <DCArtboard id="user-chat" label="03 · Пользовательский чат + источники" width={1280} height={820}>
+            <ScreenUserChat theme={theme} />
+          </DCArtboard>
+          <DCArtboard id="doc" label="04 · Просмотр документа" width={1280} height={820}>
+            <ScreenDoc theme={theme} />
+          </DCArtboard>
+          <DCArtboard id="voice" label="05 · Голосовой режим" width={1280} height={820}>
+            <ScreenVoice theme={theme} />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="states" title="Состояния" subtitle="Empty · Upload · Loading · Read-only · Listening · Error">
+          <DCArtboard id="s-empty" label="Empty" width={620} height={500}>
+            <StateEmptyChat />
+          </DCArtboard>
+          <DCArtboard id="s-upload" label="Upload" width={620} height={500}>
+            <StateUpload />
+          </DCArtboard>
+          <DCArtboard id="s-loading" label="Loading" width={620} height={500}>
+            <StateLoading />
+          </DCArtboard>
+          <DCArtboard id="s-readonly" label="Read-only" width={620} height={500}>
+            <StateReadOnly />
+          </DCArtboard>
+          <DCArtboard id="s-listen" label="Listening" width={620} height={500}>
+            <StateListening />
+          </DCArtboard>
+          <DCArtboard id="s-error" label="Error" width={620} height={500}>
+            <StateError />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="mobile" title="Mobile" subtitle="Welcome · Chat · Voice · Sources · Upload">
+          <DCArtboard id="m-welcome" label="01 · Welcome" width={360} height={760}>
+            <MobileWelcome />
+          </DCArtboard>
+          <DCArtboard id="m-chat" label="02 · ЦУ Чат" width={360} height={760}>
+            <MobileChat />
+          </DCArtboard>
+          <DCArtboard id="m-voice" label="03 · Voice (dark)" width={360} height={760}>
+            <MobileVoice />
+          </DCArtboard>
+          <DCArtboard id="m-sources" label="04 · Drawer · Источники" width={360} height={760}>
+            <MobileSources />
+          </DCArtboard>
+          <DCArtboard id="m-upload" label="05 · Upload + Список" width={360} height={760}>
+            <MobileUpload />
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection title="Тема">
+          <TweakRadio
+            label="Theme"
+            value={tweaks.theme}
+            options={[
+              { value: "light", label: "Светлая" },
+              { value: "dark", label: "Тёмная" },
+            ]}
+            onChange={v => setTweak("theme", v)}
+          />
+          <div style={{ fontSize: 11, color: "rgba(255,255,255,.5)", marginTop: 8, lineHeight: 1.4 }}>
+            Применяется ко всем десктоп-артбордам и состояниям. Голосовой mobile-режим всегда тёмный по дизайну.
+          </div>
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
